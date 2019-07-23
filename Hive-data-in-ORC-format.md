@@ -153,6 +153,6 @@ hive --orcfiledump [-j] [-p] [-d] [-t] [--rowindex <col_ids>] [--recover] [--ski
 |hive.exec.orc.default.stripe.size|(268,435,456) or (67,108,864)|Define the default ORC stripe size, in bytes (256 x 1024 x 1024) in 0.13.0 or (64 x 1024 x 1024) in 0.14.0|
 |hive.exec.orc.default.block.size|(268,435,456)|Define the default file system block size for ORC files (256 x 1024 x 1024)|
 |hive.exec.orc.dictionary.key.size.threshold|0.8|If the number of keys in a dictionary is greater than this fraction of the total number of non-null rows, turn off dictionary encoding.  Use 1 to always use dictionary encoding|
-|hive.exec.orc.default.row.index.stride|10000|Define the default ORC index stride in number of rows|
+|hive.exec.orc.default.row.index.stride|(10,000)|Define the default ORC index stride in number of rows|
 |hive.exec.orc.default.buffer.size|(262,144)|Define the default ORC buffer size, in bytes (256 x 1024)|
 |hive.exec.orc.default.block.padding|true|Define the default block padding. ORC files should have an option to pad stripes to the HDFS block boundaries|
