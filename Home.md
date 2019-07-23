@@ -1,5 +1,8 @@
 ### Welcome to the Hive for Data Engineers wiki!
 
+This Wiki works like a mini-tutorial of the Hive. And here are described the main tips and tricks to start to work with this tool. This set of tips were gathered based on the activities of the day-by-day of a Data Engineer.
+
+### About Hive
 The Apache Hive™ data warehouse software facilitates reading, writing, and managing large datasets residing in distributed storage and queried using SQL syntax. 
 
 Built on top of Apache Hadoop™, Hive provides the following features:
