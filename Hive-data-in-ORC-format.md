@@ -47,10 +47,10 @@ All the parameters that can be placed in the `tblproperties`. They are:
 |orc.bloom.filter.columns|""|comma separated list of column names for which bloom filter should be created|
 |orc.bloom.filter.fpp|0.05|false positive probability for bloom filter (must >0.0 and <1.0)|
 |orc.compress|ZLIB|high level compression (one of NONE, ZLIB, SNAPPY)|
-|orc.compress.size|262,144|number of bytes in each compression chunk|
+|orc.compress.size|(262,144)|number of bytes in each compression chunk|
 |orc.create.index|true|whether to create row indexes|
-|orc.row.index.stride|10,000|number of rows between index entries (must be >= 1000)|
-|orc.stripe.size|67,108,864|number of bytes in each stripe|
+|orc.row.index.stride|(10,000)|number of rows between index entries (must be >= 1000)|
+|orc.stripe.size|(67,108,864)|number of bytes in each stripe|
 
 When querying partitioned tables, it is recommended to add the partition condition at the beginning of the where clause as this improves the efficacy of searching significantly.
 
@@ -151,7 +151,7 @@ hive --orcfiledump [-j] [-p] [-d] [-t] [--rowindex <col_ids>] [--recover] [--ski
 |hive.exec.orc.write.format|""|Define the version of the file to write|
 |hive.exec.orc.base.delta.ratio|8|Define the ratio of base writer and delta writer in terms of STRIPE_SIZE and BUFFER_SIZE|
 |hive.exec.orc.default.stripe.size|(268,435,456) or (67,108,864)|Define the default ORC stripe size, in bytes (256 x 1024 x 1024) in 0.13.0 or (64 x 1024 x 1024) in 0.14.0|
-|hive.exec.orc.default.block.size|(268,435,456)|Define the default file system block size for ORC files (256 x 1024 x 1024 )|
+|hive.exec.orc.default.block.size|(268,435,456)|Define the default file system block size for ORC files (256 x 1024 x 1024)|
 |hive.exec.orc.dictionary.key.size.threshold|0.8|If the number of keys in a dictionary is greater than this fraction of the total number of non-null rows, turn off dictionary encoding.  Use 1 to always use dictionary encoding|
 |hive.exec.orc.default.row.index.stride|10000|Define the default ORC index stride in number of rows|
 |hive.exec.orc.default.buffer.size|(262,144)|Define the default ORC buffer size, in bytes (256 x 1024)|
