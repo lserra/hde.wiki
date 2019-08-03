@@ -1,4 +1,4 @@
-#### Choose appropriate storage format
+### Choose appropriate storage format
 
 Hive uses the HDFS as its storage. Ultimately, all your Hive tables are stored as Hadoop HDFS files. We should choose appropriate storage format that boost the query performance and improves data retrieval speed. Avoid using `TEXT` format, `Sequence file` format or complex storage format such as `JSON`. Ideally, `RCFile (Row Columnar File)` or `Parquet` or `ORC` files are best suited. For better performance you can use `Parquet` file format.
 
@@ -44,7 +44,7 @@ To convert existing data to `ORC` file create a table with the same schema as th
 INSERT INTO TABLE orc_table_name SELECT * FROM old_table;
 ```
 
-#### Compression techniques
+### Compression techniques
 
 Compression of data on HDFS query execution time. Even though compression-decompression consumes lot of CPU power, it does not affect MapReduce jobs as they are I/O bound. It is recommended to use compressions whenever and wherever possible. Try to split compression algorithms provided by Hadoop and Hive like `Snappy`. Also we should avoid `Gzip` because it is not splittable and is CPU intensive.
 
