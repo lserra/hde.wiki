@@ -2,10 +2,11 @@
 
 Hive uses the HDFS as its storage. Ultimately, all your Hive tables are stored as Hadoop HDFS files. We should choose appropriate storage format that boost the query performance and improves data retrieval speed. Avoid using `TEXT` format, `Sequence file` format or complex storage format such as `JSON`. Ideally, `RCFile (Row Columnar File)` or `Parquet` or `ORC` files are best suited. For better performance you can use `Parquet` file format.
 
-```sql
+```
 CREATE TABLE IF NOT EXISTS test_table (
-col1 int,
-col2 string )
+    col1 INT,
+    col2 STRING
+)
 ROW FORMAT DELIMITED
 FIELDS TERMINATED BY ','
 STORED AS PARQUET;
@@ -33,7 +34,7 @@ For instance, if the value from the `where` condition is not within the min/max 
 
 Using `ORC` file or converting existing data to `ORC` file is very simple. To use it just add `STORED AS orc`​ to the end of your create table statements like this:
 
-```sql
+```
 CREATE TABLE mytable (
 ...
 ) STORED AS orc;
@@ -41,7 +42,7 @@ CREATE TABLE mytable (
 
 To convert existing data to `ORC` file create a table with the same schema as the source table plus `STORED AS orc`, then you can use issue a query like:
 
-```sql
+```
 INSERT INTO TABLE orc_table_name SELECT * FROM old_table;
 ```
 
@@ -49,14 +50,15 @@ INSERT INTO TABLE orc_table_name SELECT * FROM old_table;
 
 Compression of data on HDFS query execution time. Even though compression-decompression consumes lot of CPU power, it does not affect MapReduce jobs as they are I/O bound. It is recommended to use compressions whenever and wherever possible. Try to split compression algorithms provided by Hadoop and Hive like `Snappy`. Also we should avoid `Gzip` because it is not splittable and is CPU intensive.
 
-```sql
+```
 CREATE TABLE IF NOT EXISTS test_table (
-col1 int,
-col2 string )
+    col1 INT,
+    col2 STRING
+)
 ROW FORMAT DELIMITED
 FIELDS TERMINATED BY ','
 STORED AS ORC
-TBLPROPERTIES ("orc.compress"="SNAPPY") ";
+TBLPROPERTIES ("orc.compress"="SNAPPY");
 ```
 
 Also ensure our final and intermediate Hive output is always compressed. We have to set following variables in Hive:
@@ -72,5 +74,5 @@ set hive.exec.compress.intermediate=true;
 $ hdfs dfs -put my_data.gz /apps/hive/warehouse/mytable
 ```
 
-- A better way is to use: `insert` or `insert overwrite`, to add to or overwrite a dataset as compressed data.
+- A better way is to use: `INSERT` or `INSERT OVERWRITE`, to add to or overwrite a dataset as compressed data.
 
