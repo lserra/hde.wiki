@@ -1,6 +1,6 @@
 #### Choose appropriate storage format:
 Hive uses the HDFS as its storage. Ultimately, all your Hive tables are stored as Hadoop HDFS files. We should choose appropriate storage format that boost the query performance and improves data retrieval speed. 
-Avoid using TEXT format, Sequence file format or complex storage format such as JSON. Ideally, RCFile (Row Columnar File) or Parquet or ORC files are best suited. If you are building data warehouse on Hive, for better performance you can use Parquet file format.
+Avoid using TEXT format, Sequence file format or complex storage format such as JSON. Ideally, RCFile (Row Columnar File) or Parquet or ORC files are best suited. For better performance you can use Parquet file format.
 
 ```sql
 CREATE TABLE IF NOT EXISTS test_table (
