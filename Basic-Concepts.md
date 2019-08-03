@@ -18,7 +18,7 @@
 
 ### How-to create Hive database and tables
 ------------------------------------------
-```
+```sql
 create database if not exists <database name>;
 create external table if not exists <database name>.<table name>
 (
