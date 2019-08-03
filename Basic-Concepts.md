@@ -31,7 +31,7 @@ create external table if not exists <database name>.<table name>
 ) 
 row format delimited fields terminated by '<field separator>' 
 lines terminated by '<line separator>' 
-stored as textfile location '<storage location>'
+stored as <format file> location '<storage location>'
 tblproperties("skip.header.line.count"="1");
 ```
 
