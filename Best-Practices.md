@@ -74,4 +74,3 @@ $ hdfs dfs -put my_data.gz /apps/hive/warehouse/mytable
 
 - A better way is to use: `insert` or `insert overwrite`, to add to or overwrite a dataset as compressed data.
 
-Intermediate compression can be tuned using configuration parameters found on this page.
