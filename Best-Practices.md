@@ -1,4 +1,5 @@
-#### Choose appropriate storage format:
+#### Choose appropriate storage format
+
 Hive uses the HDFS as its storage. Ultimately, all your Hive tables are stored as Hadoop HDFS files. We should choose appropriate storage format that boost the query performance and improves data retrieval speed. Avoid using `TEXT` format, `Sequence file` format or complex storage format such as `JSON`. Ideally, `RCFile (Row Columnar File)` or `Parquet` or `ORC` files are best suited. For better performance you can use `Parquet` file format.
 
 ```sql
@@ -43,3 +44,34 @@ To convert existing data to `ORC` file create a table with the same schema as th
 ```sql
 INSERT INTO TABLE orc_table_name SELECT * FROM old_table;
 ```
+
+#### Compression techniques
+
+Compression of data on HDFS query execution time. Even though compression-decompression consumes lot of CPU power, it does not affect MapReduce jobs as they are I/O bound. It is recommended to use compressions whenever and wherever possible. Try to split compression algorithms provided by Hadoop and Hive like `Snappy`. Also we should avoid `Gzip` because it is not splittable and is CPU intensive.
+
+```sql
+CREATE TABLE IF NOT EXISTS test_table (
+col1 int,
+col2 string )
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY ','
+STORED AS ORC
+TBLPROPERTIES ("orc.compress"="SNAPPY") ";
+```
+
+Also ensure our final and intermediate Hive output is always compressed. We have to set following variables in Hive:
+
+```
+set hive.exec.compress.output=true;
+set hive.exec.compress.intermediate=true;
+```
+
+- When the data backing Hive tables is stored in compressed files in HDFS, it will be automatically and transparently uncompressed by Hive. This works whether we are using Hive `LOAD` or dropping the compressed tables directly into the directories with:
+
+```
+$ hdfs dfs -put my_data.gz /apps/hive/warehouse/mytable
+```
+
+- A better way is to use: `insert` or `insert overwrite`, to add to or overwrite a dataset as compressed data.
+
+Intermediate compression can be tuned using configuration parameters found on this page.
