@@ -18,21 +18,22 @@
 
 ### How-to create Hive database and tables
 ------------------------------------------
+
 ```sql
-create database if not exists <database name>;
-create external table if not exists <database name>.<table name>
+CREATE DATABASE IF NOT EXISTS <database name>;
+CREATE EXTERNAL TABLE IF NOT EXISTS <database name>.<table name>
 (
-	field1 string, 
-	field2 int, 
-	field3 float, 
-	field4 double, 
+	field1 STRING, 
+	field2 INT, 
+	field3 FLOAT, 
+	field4 DOUBLE, 
 	...,
-	fieldN string
+	fieldN STRING
 ) 
-row format delimited fields terminated by '<field separator>' 
-lines terminated by '<line separator>' 
-stored as <format file> location '<storage location>'
-tblproperties("skip.header.line.count"="1");
+ROW FORMAT DELIMITED FIELDS TERMINATED BY '<field separator>' 
+LINES TERMINATED BY '<line separator>' 
+STORED AS <format file> LOCATION '<storage location>'
+TBLPROPERTIES("skip.header.line.count"="1");
 ```
 
 Here are the descriptions of the parameters that you need to specify:
@@ -46,7 +47,8 @@ Here are the descriptions of the parameters that you need to specify:
 
 ### How-to load data to Hive tables
 -----------------------------------
+
 ```
-load data inpath '<path to data>'
-into table <database name>.<table name>;
+LOAD DATA INPATH '<path to data>'
+INTO TABLE <database name>.<table name>;
 ```
