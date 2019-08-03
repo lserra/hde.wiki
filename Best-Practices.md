@@ -35,9 +35,7 @@ For instance, if the value from the `where` condition is not within the min/max 
 Using `ORC` file or converting existing data to `ORC` file is very simple. To use it just add `STORED AS orc`​ to the end of your create table statements like this:
 
 ```
-CREATE TABLE mytable (
-...
-) STORED AS orc;
+CREATE TABLE mytable (...) STORED AS orc;
 ```
 
 To convert existing data to `ORC` file create a table with the same schema as the source table plus `STORED AS orc`, then you can use issue a query like:
