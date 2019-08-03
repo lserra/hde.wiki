@@ -1,5 +1,3 @@
-It’s very normal to want to know, what are the best practices around designing tables on Hive? What are there any tips/tricks on improving Hive performance. I understand that there may not be any silver bullets but any pointers would be very helpful. So, below are some of best practices/tips/tricks for Apache Hive:
-
 #### Choose appropriate storage format:
 Hive uses the HDFS as its storage. Ultimately, all your Hive tables are stored as Hadoop HDFS files. We should choose appropriate storage format that boost the query performance and improves data retrieval speed. 
 Avoid using TEXT format, Sequence file format or complex storage format such as JSON. Ideally, RCFile (Row Columnar File) or Parquet or ORC files are best suited. If we are building data warehouse on Hive, for better performance we can use Parquet file format.
