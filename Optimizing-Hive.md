@@ -1,6 +1,7 @@
 ### Bucketing tables
 
-The bucket concept is dividing Hive partition into number of equal clusters or buckets. Hive buckets distribute the data load into user defined set of clusters. Hive distribute on hash code of key mentioned in query. Bucketing is useful when it is difficult to create partition on a column as it would be having huge variety of data in that column on which we want to run queries.
+The bucket concept is dividing Hive partition into number of equal clusters or buckets. 
+Hive buckets distribute the data load into user defined set of clusters. Hive distribute on hash code of key mentioned in query. Bucketing is useful when it is difficult to create partition on a column as it would be having huge variety of data in that column on which we want to run queries.
 
 ```
 CREATE TABLE <bucketed_table_name> (
