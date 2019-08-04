@@ -1,5 +1,6 @@
 ### Partitioned table and store Hive data in ORC format
 -------------------------------------------------------
+
 If the data is large, partitioning the table is beneficial for queries that only need to scan a few partitions of the table. For instance, it is reasonable to partition the log data of a web site by dates.
 
 In addition to partitioning Hive tables, it is also beneficial to store the Hive data in the Optimized Row Columnar (ORC) format. The Optimized Row Columnar (ORC) file format provides a highly efficient way to store Hive data. It was designed to overcome limitations of the other Hive file formats. Using ORC files improves performance when Hive is reading, writing, and processing data.
@@ -21,23 +22,24 @@ The ORC file format has many advantages such as:
 
 ### Partitioned table
 ---------------------
+
 Here is the Hive query that creates a partitioned table and loads data into it:
 
 ```
-create external table if not exists <database name>.<table name>
+CREATE EXTERNAL TABLE IF NOT EXISTS <database name>.<table name>
 (
-	field1 string,
+	field1 STRING,
 	...
-	fieldn string
+	fieldn STRING
 )
-partitioned by (<partitionfieldname> vartype)
-row format delimited fields terminated by '<field separator>'
-lines terminated by '<line separator>'
-tblproperties("skip.header.line.count"="1");
+PARTITIONED BY (<partitionfieldname> vartype)
+ROW FORMAT DELIMITED FIELDS TERMINATED BY '<field separator>'
+LINES TERMINATED BY '<line separator>'
+TBLPROPERTIES("skip.header.line.count"="1");
 
-load data inpath '<path to the source file>'
-into table <database name>.<partitioned table name> 
-partition (<partitionfieldname>=<partitionfieldvalue>);
+LOAD DATA INPATH '<path to the source file>'
+INTO TABLE <database name>.<partitioned table name> 
+PARTITION (<partitionfieldname>=<partitionfieldvalue>);
 ```
 
 All the parameters that can be placed in the `tblproperties`. They are:
@@ -55,54 +57,55 @@ All the parameters that can be placed in the `tblproperties`. They are:
 When querying partitioned tables, it is recommended to add the partition condition at the beginning of the where clause as this improves the efficacy of searching significantly.
 
 ```
-select
+SELECT
     field1, field2, ..., fieldN
-from <database name>.<partitioned table name>
-where <partitionfieldname>=<partitionfieldvalue> and ...;
+FROM <database name>.<partitioned table name>
+WHERE <partitionfieldname>=<partitionfieldvalue> AND ...;
 ```
 
 ### Store Hive data in ORC format
 ---------------------------------
+
 You cannot directly load data from blob storage into Hive tables that are stored in the ORC format. Here are the steps that you need to take to load data from your path to Hive tables stored in ORC format.
 
 **Step 1** - create an external table `STORED AS TEXTFILE` and load data from your path to the table.
 
 ```
-create external table if not exists <database name>.<external textfile table name>
+CREATE EXTERNAL TABLE IF NOT EXISTS <database name>.<external textfile table name>
 (
-	field1 string,
-	field2 int,
+	field1 STRING,
+	field2 INT,
 	...
-	fieldn date
+	fieldn DATE
 )
-row format delimited fields terminated by '<field separator>' 
-lines terminated by '<line separator>' stored as textfile 
-location '<path to the source file>'
-tblproperties("skip.header.line.count"="1");
+ROW FORMAT DELIMITED FIELDS TERMINATED BY '<field separator>' 
+LINES TERMINATED BY '<line separator>'
+STORED AS <format file> LOCATION '<path to the source file>'
+TBLPROPERTIES("skip.header.line.count"="1");
 
-load data inpath '<path to the source file>'
-into table <database name>.<table name>;
+LOAD DATA INPATH '<path to the source file>'
+INTO TABLE <database name>.<table name>;
 ```
 
 **Step 2** - create an internal table with the same schema as the external table in step 1, with the same field delimiter, and store the Hive data in the ORC format.
 
 ```
-create table if not exists <database name>.<orc table name> 
+CREATE TABLE IF NOT EXISTS <database name>.<orc table name> 
 (
-	field1 string,
-	field2 int,
+	field1 STRING,
+	field2 INT,
 	...
-	fieldn date
+	fieldn DATE
 ) 
-row format delimited fields terminated by '<field separator>'
-stored as orc;
+ROW FORMAT DELIMITED FIELDS TERMINATED BY '<field separator>'
+STORED AS ORC;
 ```
 
 **Step 3** - Select data from the external table in step 1 and insert into the ORC table
 
 ```
-insert overwrite table <database name>.<orc table name>
-select * from <database name>.<external textfile table name>;
+INSERT OVERWRITE TABLE <database name>.<orc table name>
+SELECT * FROM <database name>.<external textfile table name>;
 ```
 
 Please notice, if the `TEXTFILE table <database name>.<external textfile table name>` has partitions, in *Step 3*, the `SELECT * FROM <database name>.<external textfile table name>` command selects the partition variable as a field in the returned data set. 
@@ -110,17 +113,17 @@ Please notice, if the `TEXTFILE table <database name>.<external textfile table n
 Inserting it into the `<database name>.<ORC table name>` fails since `<database name>.<ORC table name>` does not have the partition variable as a field in the table schema. In this case, you need to specifically select the fields to be inserted to `<database name>.<ORC table name>` as follows:
 
 ```
-insert overwrite table <database name>.<orc table name>
-partition (<partition variable>=<partition value>)
-select field1, field2, ..., fieldn
-from <database name>.<external textfile table name>
-where <partition variable>=<partition value>;
+INSERT OVERWRITE TABLE <database name>.<orc table name>
+PARTITION (<partition variable>=<partition value>)
+SELECT field1, field2, ..., fieldn
+FROM <database name>.<external textfile table name>
+WHERE <partition variable>=<partition value>;
 ```
 
 **Step 4** - it is safe to drop the <external textfile table name> when using the following query after all data has been inserted into <database name>.<ORC table name>:
 
 ```
-drop table if exists <database name>.<external textfile table name>;
+DROP TABLE IF EXISTS <database name>.<external textfile table name>;
 ```
 
 ### ORC File Dump Utility
