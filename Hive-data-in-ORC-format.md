@@ -1,5 +1,4 @@
 ### Partitioned table and store Hive data in ORC format
--------------------------------------------------------
 
 If the data is large, partitioning the table is beneficial for queries that only need to scan a few partitions of the table. For instance, it is reasonable to partition the log data of a web site by dates.
 
@@ -21,7 +20,6 @@ The ORC file format has many advantages such as:
 - metadata stored using Protocol Buffers, which allows addition and removal of fields
 
 ### Partitioned table
----------------------
 
 Here is the Hive query that creates a partitioned table and loads data into it:
 
@@ -64,7 +62,6 @@ WHERE <partitionfieldname>=<partitionfieldvalue> AND ...;
 ```
 
 ### Store Hive data in ORC format
----------------------------------
 
 You cannot directly load data from blob storage into Hive tables that are stored in the ORC format. Here are the steps that you need to take to load data from your path to Hive tables stored in ORC format.
 
@@ -127,7 +124,7 @@ DROP TABLE IF EXISTS <database name>.<external textfile table name>;
 ```
 
 ### ORC File Dump Utility
--------------------------
+
 The ORC file dump utility analyzes ORC files.  To invoke it, use this command:
 
 ```
@@ -147,7 +144,7 @@ hive --orcfiledump [-j] [-p] [-d] [-t] [--rowindex <col_ids>] [--recover] [--ski
 - `<location-of-orc-file-or-directory>` is the URI of the ORC file or directory. From Hive 1.3.0 onward, this URI can be a directory containing ORC files.
 
 ### ORC Configuration Parameters
---------------------------------
+
 | Key| Default values | Note |
 | ------------- |:-------------:| -----|
 |hive.exec.orc.memory.pool|0.5|Maximum fraction of heap that can be used by ORC file writers|
