@@ -55,7 +55,7 @@ Hadoop works well with large files and it applies to Hive as well. We should avo
 
 ### Performance considerations for JOIN operations on Hive tables
 
-Joins are important aspects of the SQL queries. Avoid using correlated queries and inline tables. Create temporary tables and try to use `inner join` wherever possible. We can also use the Hive `WITH` clause instead of temporary tables. Also we should avoid any queries that leads to CARTESIAN JOINS. Hive `WITH`​ clause example with the `SELECT​` statement. For example:
+Joins are important aspects of the SQL queries. Avoid using correlated queries and inline tables. Create temporary tables and try to use `inner join` wherever possible. We can also use the Hive `WITH` clause instead of temporary tables. Also we should avoid any queries that leads to CARTESIAN JOINS. Hive `WITH`​ clause example with the `SELECT​` statement:
 
 ```
 WITH
