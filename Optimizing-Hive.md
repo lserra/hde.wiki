@@ -48,3 +48,23 @@ Bucketing works best for when queries either:
 Partitioning works best when:
 - A field that is heavily used in where clauses will restrict the amount of data read;
 - Data can be managed based on a particular field such as a date, e.g., we may want to archive older data.
+
+### Avoid loading too many small files
+
+Hadoop works well with large files and it applies to Hive as well. We should avoid ingestion process that produces large number of small files. When producing outside Hive, use `Text` file format. Once we have data into Hive tables, then we can convert that to `ORC` or `Parquet` file format.
+
+### Performance considerations for JOIN operations on Hive tables
+
+Joins are important aspects of the SQL queries. Avoid using correlated queries and inline tables. Create temporary tables and try to use `inner join` wherever possible. We can also use the Hive `WITH` clause instead of temporary tables. Also we should avoid any queries that leads to CARTESIAN JOINS. Hive `WITH`​ clause example with the `SELECT​` statement. For example:
+
+```
+WITH
+   t1 as (SELECT 1),
+   t2 as (SELECT 2),
+   t3 as (SELECT 3)
+   SELECT * from t1
+   UNION ALL
+   SELECT * from t2
+   UNION ALL
+   SELECT * from t3;
+```
