@@ -30,13 +30,12 @@ Keep in mind the total amount of data expected so as not to end up with a large 
 - Result in pointless load on the NameNode to track all the files.
 
 Choose partitioning fields that:
-- Appear in the where-clauses of the most important queries;
+- Appear in the `where` clauses of the most important queries;
 - Are the most restrictive on what data must be pulled in.
 
 Favor wide partitioning over deep. One or two levels is usually plenty. Partitioning is pointless, even counter-productive, for “dimension” tables and other small tables:
 
 - There is nothing to be gained by chopping them into smaller pieces, and more files to open;
-- Such tables are used whole in other optimization strategies (e.g. broadcast joins), so chopping them up can actually hurt performance.
 
 Partitioning is pointless if the partitioning fields do not restrict the data that needs to be read.
 Bucketing and partitioning should be consistent with query types.
