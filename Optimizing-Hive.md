@@ -20,7 +20,8 @@ STORED AS orc;
 
 - Choose partitioning fields that will not result in an excessive number of partitions. 
 
-For example: `Year/Month/Day`​ -> is good practice. `Timestamps`​ -> is not good practice.
+For example: 
+`Year/Month/Day`​ -> is good practice. `Timestamps`​ -> is not good practice.
 
 Keep in mind the total amount of data expected so as not to end up with a large number of under-size files, which could result in:
 
