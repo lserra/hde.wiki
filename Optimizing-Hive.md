@@ -69,8 +69,7 @@ WITH
    SELECT * from t3;
 ```
 
-Hive ​ WITH clause in ​ INSERT statements. We can use the ​ WITH clause while inserting data to
-table. For example:
+Hive ​ `WITH` clause in `INSERT` statements. We can use the `WITH` clause while inserting data to table. For example:
 
 ```
 WITH
