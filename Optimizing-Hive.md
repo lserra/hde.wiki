@@ -68,3 +68,19 @@ WITH
    UNION ALL
    SELECT * from t3;
 ```
+
+Hive ​ WITH clause in ​ INSERT statements. We can use the ​ WITH clause while inserting data to
+table. For example:
+
+```
+WITH
+    t11 as (SELECT 10),
+    t12 as (SELECT 20),
+    t13 as (SELECT 3)
+    INSERT INTO t1 
+    SELECT * from t11
+    UNION ALL
+    SELECT * from t12
+    UNION ALL
+    SELECT * from t13;
+```
