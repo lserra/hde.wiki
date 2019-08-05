@@ -41,13 +41,13 @@ Partitioning is pointless if the partitioning fields do not restrict the data th
 Bucketing and partitioning should be consistent with query types.
 
 Bucketing works best for when queries either:
-- Can be restricted by individual values such as customer ID;
+- Can be restricted by individual values such as `customer ID`;
 - Require joins on a shared column that can be bucketed;
 - Will be used for sampling.
 
 Partitioning works best when:
-- A field that is heavily used in where clauses will restrict the amount of data read;
-- Data can be managed based on a particular field such as a date, e.g., we may want to archive older data.
+- A field that is heavily used in `where` clauses will restrict the amount of data read;
+- Data can be managed based on a particular field such as a `date`, e.g., we may want to archive older data.
 
 ### Avoid loading too many small files
 
