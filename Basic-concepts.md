@@ -10,7 +10,7 @@
 
 - Suppress progress status screen print of Hive queries
 
-`$ hive -S -f "<path to the .hql file>"` or `hive -S -e "<Hive queries>`
+`$ hive -S -f "<path to the .hql file>"` or `hive -S -e "<hive query>`
 
 - Output Hive query results to a local file
 
