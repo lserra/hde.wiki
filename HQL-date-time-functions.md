@@ -69,3 +69,73 @@ OK
 5
 Time taken: 0.178 seconds, Fetched: 1 row(s)
 ```
+
+_HOUR_(`string date`) - returns the hour part of the date.
+
+```sql
+hive> select HOUR('2020-08-05 10:20:30');
+
+OK
+10
+Time taken: 0.144 seconds, Fetched: 1 row(s)
+```
+
+_MINUTE_(`string date`) - returns the minute part of the timestamp.
+
+```sql
+hive> select MINUTE('2020-08-05 10:20:30');
+
+OK
+20
+Time taken: 0.144 seconds, Fetched: 1 row(s)
+```
+
+_SECOND_(`string date`) - returns the second part of the timestamp.
+
+```sql
+hive> select SECOND('2020-08-05 10:20:30');
+
+OK
+30
+Time taken: 0.16 seconds, Fetched: 1 row(s)
+```
+
+_WEEKOFYEAR_(`string date`) - returns the week number of the date.
+
+```sql
+hive> select WEEKOFYEAR('2020-08-05 10:20:30');
+
+OK
+32
+Time taken: 0.144 seconds, Fetched: 1 row(s)
+```
+
+_DATEDIFF_(`string date1`, `string date2`) - returns the number of days between the two given dates.
+
+```sql
+hive> select DATEDIFF('2020-08-01', '2020-08-05');
+
+OK
+4
+Time taken: 0.156 seconds, Fetched: 1 row(s)
+```
+
+_DATE_ADD_(`string date`, `int days`) - adds the number of days to the specified date.
+
+```sql
+hive> select DATE_ADD('2020-08-01', 4);
+
+OK
+2020-08-05
+Time taken: 0.15 seconds, Fetched: 1 row(s)
+```
+
+_DATE_SUB_(`string date`, `int days`) - subtracts the number of days to the specified date.
+
+```sql
+hive> select DATE_SUB('2020-08-05', 4);
+
+OK
+2020-08-01
+Time taken: 0.15 seconds, Fetched: 1 row(s)
+```
