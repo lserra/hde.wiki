@@ -35,19 +35,23 @@ Time taken: 0.153 seconds, Fetched: 1 row(s)
 _TO_DATE(string timestamp)_ - returns the date part of the timestamp in the format 'yyyy-MM-dd'.
 
 ```shell
-hive> select TO_DATE('2000-01-01 10:20:30');
+hive> select TO_DATE('2020-08-05 00:00:00');
 
 OK
-2000-01-01
+2020-08-05
 Time taken: 0.17 seconds, Fetched: 1 row(s)
 ```
 
-YEAR( string date )
+_YEAR(string date)_ - returns the year part of the date.
 
-The YEAR function returns the year part of the date.
+```shell
 
-Example: YEAR('2000-01-01 10:20:30') returns 2000
+hive> select YEAR('2020-08-05 00:00:00');
 
+OK
+2020
+Time taken: 0.144 seconds, Fetched: 1 row(s)
+```
 
 MONTH( string date )
 
