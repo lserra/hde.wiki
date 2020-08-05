@@ -33,14 +33,14 @@ Time taken: 0.153 seconds, Fetched: 1 row(s)
 _TO_DATE_(```string timestamp```) - returns the date part of the timestamp in the format 'yyyy-MM-dd'.
 
 ```sql
-`hive> select TO_DATE('2020-08-05 00:00:00');`
+hive> select TO_DATE('2020-08-05 00:00:00');
 
 OK
 2020-08-05
 Time taken: 0.17 seconds, Fetched: 1 row(s)
 ```
 
-_YEAR(string date)_ - returns the year part of the date.
+_YEAR_(`string date`)_ - returns the year part of the date.
 
 ```sql
 
