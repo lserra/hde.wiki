@@ -12,7 +12,7 @@ Time taken: 0.148 seconds, Fetched: 1 row(s)
 
 _UNIX_TIMESTAMP(string date, string pattern)_ - converts the date to the specified date format and returns the number of seconds between the specified date and Unix epoch. If it fails, then it returns 0.
 
-```shell
+```sql
 hive> select FROM_UNIXTIME(UNIX_TIMESTAMP());
 
 OK
@@ -22,8 +22,8 @@ Time taken: 0.143 seconds, Fetched: 1 row(s)
 
 _FROM_UNIXTIME_(bigint number_of_seconds  [, string format]) - converts the specified number of seconds from Unix epoch and returns the date in the format 'yyyy-MM-dd HH:mm:ss'.
 
-```shell
-hive> SELECT FROM_UNIXTIME(UNIX_TIMESTAMP());
+```sql
+hive> select FROM_UNIXTIME(UNIX_TIMESTAMP());
 
 OK
 2020-06-23 17:27:39
@@ -32,7 +32,7 @@ Time taken: 0.153 seconds, Fetched: 1 row(s)
 
 _TO_DATE(string timestamp)_ - returns the date part of the timestamp in the format 'yyyy-MM-dd'.
 
-```shell
+```sql
 hive> select TO_DATE('2020-08-05 00:00:00');
 
 OK
@@ -42,7 +42,7 @@ Time taken: 0.17 seconds, Fetched: 1 row(s)
 
 _YEAR(string date)_ - returns the year part of the date.
 
-```shell
+```sql
 
 hive> select YEAR('2020-08-05 00:00:00');
 
