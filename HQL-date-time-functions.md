@@ -2,7 +2,7 @@
 
 _UNIX_TIMESTAMP()_ - returns the number of seconds from the [Unix epoch time](https://www.epochconverter.com/) (2020-08-05 00:00:00 UTC) using the default time zone. Also, this function converts the date in format 'yyyy-MM-dd HH:mm:ss' into Unix timestamp. This will return the number of seconds between the specified date and the Unix epoch. If it fails, then it returns 0.
 
-```shell
+```sql
 hive> select UNIX_TIMESTAMP('2020-08-05 00:00:00', 'yyyy-MM-dd');
 
 OK
