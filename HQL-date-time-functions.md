@@ -140,10 +140,16 @@ OK
 Time taken: 0.15 seconds, Fetched: 1 row(s)
 ```
 
-We can't forget of a big challenge from any professional that is working with data ... to make **DATE CONVERSIONS**:
+We can't forget of the main task of a Data Engineer in ETL processes is to make **DATE CONVERSIONS**, and sometimes this can be a big challenge:
 
 - Converting `MMddyyyy` to Unix time
 
 ```sql
-select CAST(SUBSTRING(FROM_UNIXTIME(UNIX_TIMSTAMP(dt, 'MMddyyyy')), 1, 10) as date) from sample;
+select CAST(SUBSTRING(FROM_UNIXTIME(UNIX_TIMESTAMP(dt, 'MMddyyyy')), 1, 10) as date) from sample;
+```
+
+- Converting `yyyy-MM-dd` to UNIX_TIMESTAMP
+
+```sql
+select UNIX_TIMESTAMP('dt','yyyy-MM-dd') from B; 
 ```
