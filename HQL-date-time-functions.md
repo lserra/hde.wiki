@@ -140,7 +140,7 @@ OK
 Time taken: 0.15 seconds, Fetched: 1 row(s)
 ```
 
-We can't forget of the main task of a Data Engineer in ETL processes is to make **DATE CONVERSIONS**, and sometimes this can be a big challenge:
+We can't forget of the main task of a Data Engineer when is working with ETL processes is to make DATE CONVERSIONS, and sometimes this can be a big challenge:
 
 - Converting `MMddyyyy` to Unix time
 
