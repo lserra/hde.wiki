@@ -40,7 +40,7 @@ OK
 Time taken: 0.17 seconds, Fetched: 1 row(s)
 ```
 
-_YEAR_(`string date`)_ - returns the year part of the date.
+_YEAR_(`string date`) - returns the year part of the date.
 
 ```sql
 
@@ -51,7 +51,7 @@ OK
 Time taken: 0.144 seconds, Fetched: 1 row(s)
 ```
 
-MONTH( string date ) - returns the month part of the date.
+MONTH(`string date`) - returns the month part of the date.
 
 ```sql
 hive> select MONTH('2020-08-05 00:00:00');
@@ -61,9 +61,6 @@ OK
 Time taken: 0.144 seconds, Fetched: 1 row(s)
 ```
 
-
-DAY( string date ), DAYOFMONTH( date )
-
-The DAY or DAYOFMONTH function returns the day part of the date.
+DAY(`string date`), DAYOFMONTH(`date`) - The DAY or DAYOFMONTH function returns the day part of the date.
 
 Example: DAY('2000-03-01 10:20:30') returns 1
