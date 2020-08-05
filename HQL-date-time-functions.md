@@ -139,3 +139,11 @@ OK
 2020-08-01
 Time taken: 0.15 seconds, Fetched: 1 row(s)
 ```
+
+We can't forget of a big challenge from any professional that is working with data ... to make **DATE CONVERSIONS**:
+
+- Converting `MMddyyyy` to Unix time
+
+```sql
+select CAST(SUBSTRING(FROM_UNIXTIME(UNIX_TIMSTAMP(dt, 'MMddyyyy')), 1, 10) as date) from sample;
+```
