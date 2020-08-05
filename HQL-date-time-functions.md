@@ -148,7 +148,7 @@ We can't forget of the main task of a Data Engineer when is working with ETL pro
 select CAST(SUBSTRING(FROM_UNIXTIME(UNIX_TIMESTAMP(dt, 'MMddyyyy')), 1, 10) as date) from SAMPLE;
 ```
 
-- Converting `yyyy-MM-dd` to UNIX_TIMESTAMP
+> Converting `yyyy-MM-dd` to UNIX_TIMESTAMP
 
 ```sql
 select UNIX_TIMESTAMP('dt','yyyy-MM-dd') from SAMPLE; 
