@@ -20,7 +20,7 @@ OK
 Time taken: 0.143 seconds, Fetched: 1 row(s)
 ```
 
-_FROM_UNIXTIME_(`bigint number_of_seconds`  [, string format]) - converts the specified number of seconds from Unix epoch and returns the date in the format 'yyyy-MM-dd HH:mm:ss'.
+_FROM_UNIXTIME_(`bigint number_of_seconds`  [, string format]) - converts the specified number of seconds from Unix epoch and returns the date in the format `yyyy-MM-dd HH:mm:ss`.
 
 ```sql
 hive> select FROM_UNIXTIME(UNIX_TIMESTAMP());
