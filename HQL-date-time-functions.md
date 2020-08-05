@@ -1,8 +1,8 @@
 **DATE** data types do not exist in Hive. In Hive the dates are **STRING**. So, we should use the functions listed below to convert or to get results in the date format.
 
-_UNIX_TIMESTAMP()_ - This function returns the number of seconds from the [Unix epoch time](https://www.epochconverter.com/) (2020-08-05 00:00:00 UTC) using the default time zone.
+_UNIX_TIMESTAMP()_ - returns the number of seconds from the [Unix epoch time](https://www.epochconverter.com/) (2020-08-05 00:00:00 UTC) using the default time zone.
 
-_UNIX_TIMESTAMP()_ - This function converts the date in format 'yyyy-MM-dd HH:mm:ss' into Unix timestamp. This will return the number of seconds between the specified date and the Unix epoch. If it fails, then it returns 0.
+_UNIX_TIMESTAMP()_ - converts the date in format 'yyyy-MM-dd HH:mm:ss' into Unix timestamp. This will return the number of seconds between the specified date and the Unix epoch. If it fails, then it returns 0.
 
 ```shell
 hive> select UNIX_TIMESTAMP('2020-08-05 00:00:00', 'yyyy-MM-dd');
@@ -12,7 +12,7 @@ OK
 Time taken: 0.148 seconds, Fetched: 1 row(s)
 ```
 
-_UNIX_TIMESTAMP(string date, string pattern)_ - This function converts the date to the specified date format and returns the number of seconds between the specified date and Unix epoch. If it fails, then it returns 0.
+_UNIX_TIMESTAMP(string date, string pattern)_ - converts the date to the specified date format and returns the number of seconds between the specified date and Unix epoch. If it fails, then it returns 0.
 
 ```shell
 hive> select FROM_UNIXTIME(UNIX_TIMESTAMP());
@@ -22,7 +22,7 @@ OK
 Time taken: 0.143 seconds, Fetched: 1 row(s)
 ```
 
-_FROM_UNIXTIME_(bigint number_of_seconds  [, string format]) - The FROM_UNIX function converts the specified number of seconds from Unix epoch and returns the date in the format 'yyyy-MM-dd HH:mm:ss'.
+_FROM_UNIXTIME_(bigint number_of_seconds  [, string format]) - converts the specified number of seconds from Unix epoch and returns the date in the format 'yyyy-MM-dd HH:mm:ss'.
 
 ```shell
 hive> SELECT FROM_UNIXTIME(UNIX_TIMESTAMP());
@@ -32,13 +32,15 @@ OK
 Time taken: 0.153 seconds, Fetched: 1 row(s)
 ```
 
+_TO_DATE(string timestamp)_ - returns the date part of the timestamp in the format 'yyyy-MM-dd'.
 
-TO_DATE( string timestamp )
+```shell
+hive> select TO_DATE('2000-01-01 10:20:30');
 
-The TO_DATE function returns the date part of the timestamp in the format 'yyyy-MM-dd'.
-
-Example: TO_DATE('2000-01-01 10:20:30') returns '2000-01-01'
-
+OK
+2000-01-01
+Time taken: 0.17 seconds, Fetched: 1 row(s)
+```
 
 YEAR( string date )
 
