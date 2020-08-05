@@ -26,11 +26,11 @@ _FROM_UNIXTIME_(`bigint number_of_seconds`  [, string format]) - converts the sp
 hive> select FROM_UNIXTIME(UNIX_TIMESTAMP());
 
 OK
-2020-06-23 17:27:39
+2020-08-05 00:00:00
 Time taken: 0.153 seconds, Fetched: 1 row(s)
 ```
 
-_TO_DATE(string timestamp)_ - returns the date part of the timestamp in the format 'yyyy-MM-dd'.
+_TO_DATE_(``string timestamp``) - returns the date part of the timestamp in the format 'yyyy-MM-dd'.
 
 ```sql
 hive> select TO_DATE('2020-08-05 00:00:00');
