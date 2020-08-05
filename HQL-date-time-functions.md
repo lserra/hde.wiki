@@ -51,11 +51,15 @@ OK
 Time taken: 0.144 seconds, Fetched: 1 row(s)
 ```
 
-MONTH( string date )
+MONTH( string date ) - returns the month part of the date.
 
-The MONTH function returns the month part of the date.
+```sql
+hive> select MONTH('2020-08-05 00:00:00');
 
-Example: YEAR('2000-03-01 10:20:30') returns 3
+OK
+08
+Time taken: 0.144 seconds, Fetched: 1 row(s)
+```
 
 
 DAY( string date ), DAYOFMONTH( date )
