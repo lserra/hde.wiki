@@ -63,4 +63,10 @@ Time taken: 0.144 seconds, Fetched: 1 row(s)
 
 DAY(`string date`), DAYOFMONTH(`date`) - The DAY or DAYOFMONTH function returns the day part of the date.
 
-Example: DAY('2000-03-01 10:20:30') returns 1
+```sql
+hive> SELECT DAY('2020-08-05 00:00:00');
+
+OK
+5
+Time taken: 0.178 seconds, Fetched: 1 row(s)
+```
